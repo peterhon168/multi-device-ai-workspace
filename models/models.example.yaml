@@ -1,0 +1,19 @@
+{
+  "models": {
+    "local": {
+      "locality": "local",
+      "endpoint": "http://127.0.0.1:8000",
+      "max_privacy": "P2"
+    },
+    "remote-local": {
+      "locality": "local",
+      "endpoint": "http://192.0.2.11:11436",
+      "max_privacy": "P2"
+    },
+    "cloud": {
+      "locality": "cloud",
+      "endpoint": "https://example.com",
+      "max_privacy": "P1"
+    }
+  }
+}

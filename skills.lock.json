@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T16:52:50+00:00",
+  "skills": {
+    "batch-llm-guard": {
+      "id": "batch-llm-guard",
+      "version": "1.0.0",
+      "tree_sha256": "a509649e6b6989f027ce107bc403f42fc073a6e2b3071f1b99c5133cc7bcd149",
+      "file_count": 1,
+      "files": {
+        "SKILL.md": "aa9ccc59a335b438468e81c142fde626459d4c00a537dda80f5998b5a68bb8d7"
+      },
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "chromeos"
+      ]
+    },
+    "memory-vault": {
+      "id": "memory-vault",
+      "version": "1.0.0",
+      "tree_sha256": "9f097d8a9619d63e0f066053b2ab221745f2d3c726055d04ad8413b3a5960722",
+      "file_count": 1,
+      "files": {
+        "SKILL.md": "b9c373679adb8b8739fcbe5249c1d6cb8dcd6376d2ab75d2694fc551849a50b9"
+      },
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "chromeos"
+      ]
+    },
+    "project-handoff": {
+      "id": "project-handoff",
+      "version": "1.0.0",
+      "tree_sha256": "790fade24b408b2bfc3b57d0dae7cff32811ab0d55e29fa20f45055216bdacb2",
+      "file_count": 1,
+      "files": {
+        "SKILL.md": "2c433fa7a461299a9560ec1099cd59536956f10f98ae4479d18de6b640f75ad2"
+      },
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "chromeos"
+      ]
+    },
+    "retro-writer": {
+      "id": "retro-writer",
+      "version": "1.0.0",
+      "tree_sha256": "6880bda3d0bf469c0fc24fe39a057bd65c1864a2262b4cb3584e1176da4ce24e",
+      "file_count": 1,
+      "files": {
+        "SKILL.md": "b536489f3c157c62d8952125cf2e017b8ba831b45cd4fb30e98684390fafc1d2"
+      },
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "chromeos"
+      ]
+    }
+  }
+}

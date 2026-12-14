@@ -1,0 +1,14 @@
+{
+  "accounts": [
+    {
+      "alias": "WEB_ACC_01",
+      "source": "authorized export",
+      "status": "pending"
+    },
+    {
+      "alias": "WEB_ACC_02",
+      "source": "authorized export",
+      "status": "pending"
+    }
+  ]
+}

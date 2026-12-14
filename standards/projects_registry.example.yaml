@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "id": "Project_01_demo",
+      "name": "通用示例",
+      "status": "planned",
+      "privacy": "P1",
+      "primary_exec": "compute-a",
+      "next_action": "定义目标"
+    },
+    {
+      "id": "Project_02_media_demo",
+      "name": "媒体示例",
+      "status": "planned",
+      "privacy": "P1",
+      "primary_exec": "compute-b",
+      "next_action": "确认素材授权"
+    }
+  ]
+}

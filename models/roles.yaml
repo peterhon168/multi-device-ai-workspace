@@ -1,0 +1,28 @@
+{
+  "roles": {
+    "general": {
+      "description": "P0/P1 已授权常规工程开发（优先本地，离线可按授权路由云端）",
+      "primary_model": "local",
+      "fallback_models": [
+        "cloud"
+      ],
+      "local_only": false
+    },
+    "private-fast": {
+      "description": "P2 私密档案、对话检索归类与记忆库审阅（严格仅限本地）",
+      "primary_model": "local",
+      "fallback_models": [
+        "remote-local"
+      ],
+      "local_only": true
+    },
+    "batch-heavy": {
+      "description": "P2 大批量本地离线归档与批处理（严格仅限本地）",
+      "primary_model": "remote-local",
+      "fallback_models": [
+        "local"
+      ],
+      "local_only": true
+    }
+  }
+}

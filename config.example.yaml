@@ -1,0 +1,6 @@
+{
+  "workspace": "<USER_HOME>/workspace",
+  "vault": "<USER_HOME>/memory-vault",
+  "git_remote_example": "nas-git:/srv/git/repos/example.git",
+  "views": {"desk": "/desk", "mobile": "/mobile", "wall": "/wall"}
+}
