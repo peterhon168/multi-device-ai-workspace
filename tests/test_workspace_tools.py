@@ -88,13 +88,19 @@ class WorkspaceTests(unittest.TestCase):
         subprocess.run(['git','config','user.name','Workspace Maintainer'],cwd=repo,check=True)
         subprocess.run(['git','config','user.email','maintainer@example.com'],cwd=repo,check=True)
         (repo/'a.txt').write_text('hello',encoding='utf-8')
-        subprocess.run(['git','add','a.txt'],cwd=repo,check=True)
+        (repo/'.env.example').write_text('EXAMPLE_KEY=1',encoding='utf-8')
+        subprocess.run(['git','add','a.txt','.env.example'],cwd=repo,check=True)
         subprocess.run(['git','commit','-m','init'],cwd=repo,check=True,capture_output=True)
+        (repo/'.env.example').write_text('EXAMPLE_KEY=2',encoding='utf-8')
         (repo/'HANDOFF.md').write_text('old handoff',encoding='utf-8')
-        res=subprocess.check_output([sys.executable,'-B',str(ROOT/'scripts/handoff_now.py'),'--repo',str(repo),'--host','desktop-win','--note','n1'],text=True)
+        env=dict(os.environ,DESK_WEBHOOK_URL='http://127.0.0.1:9/never-called')
+        res=subprocess.check_output([sys.executable,'-B',str(ROOT/'scripts/handoff_now.py'),'--repo',str(repo),'--host','desktop-win','--note','n1'],text=True,env=env)
         payload=json.loads(res)
         self.assertFalse(payload['pushed'])
+        self.assertFalse(payload['notified'])
         self.assertIn('old handoff',(repo/'HANDOFF.md').read_text(encoding='utf-8'))
+        shown=subprocess.check_output(['git','show',payload['ref']+':.env.example'],cwd=repo,text=True)
+        self.assertEqual(shown,'EXAMPLE_KEY=2')
     def test_takeout_single_json_html_and_bearer_redaction(self):
         harvester=module('harvester','archive/chat_harvester.py')
         jfile=self.base/'MyActivity.json'
@@ -109,5 +115,22 @@ class WorkspaceTests(unittest.TestCase):
         bad=self.base/'empty.txt'; bad.write_text('x',encoding='utf-8')
         with self.assertRaises(ValueError):
             list(harvester.harvest_takeout(bad,'desktop-win','WEB_ACC_01'))
+    def test_codex_duplicate_text_without_native_id(self):
+        harvester=module('harvester2','archive/chat_harvester.py')
+        cdir=self.base/'codex_dup'
+        cdir.mkdir()
+        (cdir/'dup.jsonl').write_text(
+            json.dumps({'type':'response_item','payload':{'type':'message','role':'user','content':[{'text':'继续'}]}})+'\n'+
+            json.dumps({'type':'response_item','payload':{'type':'message','role':'user','content':[{'text':'继续'}]}})+'\n',
+            encoding='utf-8'
+        )
+        recs=list(harvester.harvest_codex(cdir,'desktop-win'))
+        self.assertEqual(len(recs),2)
+        self.assertNotEqual(recs[0]['msg_uid'],recs[1]['msg_uid'])
+        ndjson=self.base/'dup.ndjson'
+        harvester.write_records(iter(recs),ndjson,[cdir])
+        db=fts.init_db(self.base/'dup.db'); self.addCleanup(db.close)
+        self.assertEqual(fts.ingest_jsonl(db,ndjson)['inserted'],2)
+        self.assertEqual(fts.ingest_jsonl(db,ndjson)['inserted'],0)
 
 if __name__=='__main__': unittest.main()

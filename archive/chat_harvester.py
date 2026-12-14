@@ -160,10 +160,10 @@ def harvest_takeout(zip_or_dir: pathlib.Path, device: str, account_alias: str) -
     def parse_json_bytes(raw: bytes, src_label: str):
         try:
             items = json.loads(raw.decode("utf-8", errors="replace"))
-        except Exception:
-            return
+        except Exception as exc:
+            raise ValueError(f"无效的 Takeout JSON 文件: {src_label}") from exc
         if not isinstance(items, list):
-            return
+            raise ValueError(f"Takeout JSON 顶层必须是数组: {src_label}")
         for idx, it in enumerate(items):
             if not isinstance(it, dict):
                 continue
@@ -340,7 +340,7 @@ def harvest_codex(codex_root: pathlib.Path, device: str, max_files: int = 0, sta
         cwd = ""
         title = conv_id
         try:
-            for line in iter_jsonl_lines(p):
+            for line_no, line in enumerate(iter_jsonl_lines(p), 1):
                 line = line.strip()
                 if not line:
                     continue
@@ -371,7 +371,8 @@ def harvest_codex(codex_root: pathlib.Path, device: str, max_files: int = 0, sta
                     if role == "user" and title == p.name.removesuffix(".zst").removesuffix(".jsonl"):
                         title = text.splitlines()[0][:100]
                     native_id = str(payload.get("id") or "")
-                    uid = stable_uid("codex", conv_id, native_id or hashlib.sha256(text.encode()).hexdigest()[:16], role)
+                    fallback_id = f"line:{line_no}:{hashlib.sha256(text.encode()).hexdigest()[:12]}"
+                    uid = stable_uid("codex", conv_id, native_id or fallback_id, role)
                     yield {
                         "msg_uid": uid,
                         "conv_id": f"codex:{conv_id}",
